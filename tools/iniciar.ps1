@@ -1,4 +1,4 @@
-param([switch]$Abrir)
+﻿param([switch]$Abrir)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $nodePath = Join-Path $projectRoot '.tools\node.exe'
@@ -6,8 +6,8 @@ $serverPath = Join-Path $projectRoot 'tools\dev-server.mjs'
 $address = 'http://127.0.0.1:8080/'
 function Test-App {
     try {
-        $response = Invoke-WebRequest ($address + 'config.js') -UseBasicParsing -TimeoutSec 3
-        return ($response.StatusCode -eq 200 -and $response.Content -match 'festival-flores')
+        $response = Invoke-WebRequest ($address + 'events.js') -UseBasicParsing -TimeoutSec 3
+        return ($response.StatusCode -eq 200 -and $response.Content -match 'proyecto-3')
     } catch { return $false }
 }
 try {
@@ -26,3 +26,4 @@ try {
     Write-Host $_.Exception.Message -ForegroundColor Red
     exit 1
 }
+

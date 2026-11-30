@@ -1,6 +1,6 @@
 ﻿# Parque Bicentenario · Mini aplicación móvil
 
-Aplicación local de exposición con nueve pantallas. Se conservan el puente de afluencia Python, el simulador compartido y las referencias originales. No captura cámara, GPS, fotografías ni video del visitante.
+Aplicación de exposición con siete destinos y nueve pantallas reutilizables. La guía vigente está en [Siete destinos, iconos y opiniones compartidas](#actualización-siete-destinos-iconos-y-opiniones-compartidas); las notas de actualizaciones anteriores documentan la evolución del diseño. Se conservan el puente de afluencia Python, el simulador compartido y las referencias originales. No captura cámara, GPS, fotografías ni video del visitante.
 
 ## Abrir en Windows
 
@@ -29,14 +29,15 @@ Los tiempos se editan en **public/config.js**, en milisegundos: `wait`, `verifie
 ## Archivos y estructura
 
 - `public/app.js`: pantallas, navegación, estado de visita, reseñas, API de afluencia y controles manuales.
-- `public/config.js`: evento, tres recomendaciones, instrucciones y tiempos.
+- `public/config.js`: tiempos, API y exportaciones de compatibilidad derivadas de `public/events.js`.
+- `public/events.js`: configuración de los siete destinos, opciones de recomendación, mapas, rutas y audios.
 - `public/route.js`: imagen, coordenadas, ruta SVG, marcadores y puntos de sincronización.
 - `public/timeline.js`: duración total, segmento de audio y fases del recorrido.
 - `public/audio.js`: controlador único de audio, metadatos, cola y reproducción sincronizada.
 - `public/style.css`: fuentes, escala, colores, tarjetas y asistencia fija.
 - `public/assets/events`: fotografías nuevas, copiadas sin cambiar los originales.
 - `public/assets/maps`: mapa vertical utilizado en ambas vistas y panorama disponible para futuras variantes.
-- `public/assets/icons`: los cuatro SVG proporcionados.
+- `public/assets/icons`: los once SVG proporcionados, con copias ajustadas al espacio visible.
 - `public/assets/audio`: 15 MP3 locales.
 - `tools/iniciar.ps1`, `Iniciar aplicacion.cmd`: inicio con doble clic.
 - `tools/dev-server.mjs`: servidor de desarrollo con simulación central o conexión al puente real.
@@ -48,13 +49,13 @@ El Illustrator contiene artboards de 1290 puntos de ancho y aproximadamente 2890
 
 Las fuentes originales están copiadas desde los ZIP. Coco Gothic trial sustituye los números por glifos de demostración. Por eso se declara una cobertura numérica de Creato mediante unicode-range; las letras conservan Coco. Para eliminar esa excepción se necesita una edición completa de Coco Gothic con numerales utilizables y licencia apropiada. Las licencias originales permanecen en assets.
 
-Se mantiene la paleta #75CBD1, #43A5AD, #3E5BA3, #F2AC57, #24345C y blanco. Los textos de las etiquetas son blancos. Se restauran los tonos exactos de la paleta: etiquetas #F2AC57 y botones/encabezado #43A5AD, sin variantes marrones. El botón circular de audio tiene icono blanco, aria-label dinámico y área de 56 px. Una franja inferior reservada evita cubrir contenido; en escritorio queda dentro de los 480 px de la aplicación. El contenido central tiene desplazamiento propio.
+Se mantiene la paleta #75CBD1, #43A5AD, #3E5BA3, #F2AC57, #24345C y blanco. Los textos de las etiquetas son blancos. Se restauran los tonos exactos de la paleta: etiquetas #F2AC57 y botones/encabezado #43A5AD, sin variantes marrones. El botón circular de audio tiene icono blanco, aria-label dinámico y área de 56 px. Una franja inferior reservada evita cubrir contenido; en escritorio queda dentro de los 480 px de la aplicación. El documento utiliza un único desplazamiento vertical natural.
 
 ## Mapa y coordenadas
 
 Se utiliza `Mapa_indicaciones.jpeg`, de 1082 × 1453, como imagen base sin modificar. `Mapa_ruta de evento.jpeg` se conserva como panorama alternativo; no se mezclan sus coordenadas, pues tiene una composición distinta.
 
-Edite **public/route.js** para modificar `start`, `end`, `path` y `stops`. La ruta inicia en (431,1290), sube por el sendero central hasta (470,715), gira hacia la derecha y continúa hasta (902,330). No se atraviesan jardines ni se dibuja sobre el archivo original. Ambas pantallas comparten viewBox, imagen y geometría. Los cinco puntos de progreso normalizados se asocian a las cinco instrucciones. La previsualización permanece estática; el recorrido usa requestAnimationFrame, getTotalLength y getPointAtLength. El marcador está por encima de todas las capas e incorpora un círculo pulsante suave, desactivado con movimiento reducido.
+Edite `routeGeometry` y `routeNodes` en **public/events.js** para las rutas vigentes y **public/route.js** para el dibujo y `stops` de la animación. La ruta inicia en (431,1290), sube por el sendero central hasta (470,715), gira hacia la derecha y continúa hasta (902,330). No se atraviesan jardines ni se dibuja sobre el archivo original. Ambas pantallas comparten viewBox, imagen y geometría. Los cinco puntos de progreso normalizados se asocian a las cinco instrucciones. La previsualización permanece estática; el recorrido usa requestAnimationFrame, getTotalLength y getPointAtLength. El marcador está por encima de todas las capas e incorpora un círculo pulsante suave, desactivado con movimiento reducido.
 
 ## Audios identificados
 
@@ -82,7 +83,7 @@ La ruta coincide con las instrucciones escritas previstas: subir por el sendero 
 
 ## Fotografías y recomendaciones
 
-El evento principal utiliza `Imagen festival de las flores.png`. Las únicas tarjetas recomendadas son Cultura Quiteña, Música en Vivo y Memorias de Quito de Noche con Luces, con los tres PNG nuevos. El último utiliza el recurso denominado `Imagen narracion leyendas.png`, asociado por su escena nocturna. Son tarjetas informativas, con igual altura por ancho, fotografía cover y encuadres individuales en `public/config.js`. Los datos de agenda son ficticios.
+El evento principal utiliza `Imagen festival de las flores.png`. La pantalla de recomendaciones contiene seis tarjetas interactivas: todos los destinos excepto el actual. Se conservan las fotografías de los cuatro eventos; los tres proyectos usan un placeholder celeste. Las tarjetas conservan dimensiones uniformes, fotografía cover y encuadres configurables en `public/events.js`. Los datos provisionales se indican como tales.
 
 ## Persistencia
 
@@ -198,3 +199,59 @@ Se preservan los viewBox y proporciones de mapas: 2180/1453 horizontal y 1082/14
 - Se conservan las cinco pruebas unitarias de QR, fases, tiempos y rutas; todas aprobadas. Las revisiones de dimensiones y espaciado también se adaptaron al scroll natural.
 
 Diferencias conservadas frente al JPG: la foto actual es distinta de la ilustrada en la referencia y no fue reemplazada; se mantienen los tonos aprobados actuales, el promedio local, la afluencia y tiempos, las bases ilustradas de mapas con sus rutas interactivas y el botón de audio. El mapa horizontal actual mide aproximadamente 378 × 252 px, frente a unos 364 × 189 en la referencia, por su proporción original distinta; no se deformó para igualar la altura. Estos elementos hacen que la página sea más larga. Los nombres extensos se distribuyen naturalmente en varias líneas. No se intenta que toda la información entre en un solo viewport.
+
+## Actualización: siete destinos, iconos y opiniones compartidas
+
+La configuración vigente está en `public/events.js`: cuatro eventos y `proyecto-1`, `proyecto-2`, `proyecto-3`. Las categorías permitidas son **Cultural, Social y Musical**; los tres proyectos son Social provisionalmente. Esta clasificación sustituye la categoría «Innovación urbana» del borrador inicial. Los componentes no contienen datos particulares de los proyectos.
+
+### Editar contenidos y recursos
+
+- En `public/events.js`, edite nombre, `category`, descripción, `image`, `place`, `time`, `accessibility`, `initialRating`, `tags` (dos etiquetas iniciales), `recommendationOptions` (lista independiente), `walk`, `wait`, `crowd` y `crowdSource`. `initialRating: null` muestra cinco estrellas vacías hasta la primera opinión real. Los valores iniciales de los cuatro eventos se identifican como ficticios y no se suman al promedio real.
+- Fotografías: coloque los archivos en `public/assets/events/` y cambie `image` por `events/nombre-del-archivo.ext`. Los proyectos comparten por ahora `proyecto-placeholder.svg`, un fondo celeste sencillo sin fotografías inventadas.
+- Mapas: cada proyecto tiene sus propios `public/assets/maps/proyecto-N-horizontal.svg` y `proyecto-N-vertical.svg`. Reemplácelos conservando el sistema de coordenadas, o cambie `maps.horizontal` / `maps.vertical` en su configuración. Son copias provisionales de las bases existentes, no imágenes nuevas.
+- Rutas: `routeNodes` en `public/events.js` asigna a cada destino un punto de la red (0–80). `routeGeometry` define los senderos comunes y `journey()` en `public/route.js` recorta o invierte el recorrido entre dos destinos. No se cambiaron los nodos ni senderos de los cuatro eventos originales. Si sustituye una base con otras coordenadas, adapte también la geometría. Los marcadores y la ruta son capas SVG independientes de la base.
+- Audios: coloque los MP3 en `public/assets/audio/`; `audio.description`, `audio.arrival` y `audio.route` contienen nombres sin extensión; `navigation` permite configurar los cinco textos de voz alternativos, y `audio.available` habilita los archivos propios. Mientras estén pendientes se usan los mensajes generales existentes y voz del dispositivo para las cinco instrucciones de navegación. No se reproducen descripciones o llegadas de otro evento.
+- Accesos: `/?evento=proyecto-1`, `/?evento=proyecto-2`, `/?evento=proyecto-3`. Los identificadores anteriores se conservan. El enlace directo abre información; una recarga durante el flujo conserva el estado del mismo destino.
+
+### Iconografía
+
+`public/icons.js` contiene `categoryIcons`: cambie allí la relación Cultural/Social/Musical con cada SVG. El subtítulo sale de `category` del evento y ambos mapas consultan esa misma categoría. Al cambiar únicamente la categoría de un proyecto se actualizan los tres identificadores.
+
+Se sustituyeron los iconos genéricos de caminar, transporte, lugar, horario, afluencia, llegada y opinión registrada por las copias de los originales en `public/assets/icons/`. Los tres iconos de categoría sustituyen el punto genérico de destino de los dos mapas. Las copias SVG recortan solamente el espacio vacío de la mesa de trabajo; conservan trazados y colores. Los once originales de `Referencias de diseño/Iconos de evento/` permanecen intactos.
+
+Se conservan el icono de sonido (no hay equivalente original), las estrellas de valoración, la verificación de transporte y el punto de inicio. El marcador original «tú estás aquí», su movimiento y el halo pulsante siguen separados del destino. **Los originales Evento social.svg y Evento musical.svg contienen actualmente el mismo dibujo**: cada uno tiene su ruta independiente para que puedan corregirse posteriormente sin cambiar componentes.
+
+### Cómo evolucionan las etiquetas
+
+`public/review-model.js` se comparte entre navegador y API. Las etiquetas iniciales no son votos. Se cuentan únicamente las etiquetas confirmadas con CONTINUAR, una vez cada una por visita. Omitir guarda la decisión y las estrellas confirmadas sin las etiquetas pendientes. Las dos etiquetas más frecuentes son las visibles; una sola etiqueta votada se completa con una inicial distinta, y sin votos se mantienen las dos iniciales. Los empates siguen el orden de `recommendationOptions`. No hay duplicados ni cantidades en la pantalla principal. La actualización utiliza opacidad y respeta movimiento reducido. La selección de etiquetas conserva la posición de desplazamiento.
+
+### Almacenamiento y conexión entre dispositivos
+
+**Sí existe almacenamiento compartido cuando los dispositivos abren el mismo servidor Node del proyecto**, iniciado con `Iniciar aplicacion.cmd` o `.tools/node.exe tools/dev-server.mjs` (Node 22.16 incluido). La sección independiente `backend/recommendations.mjs` añade:
+
+- `POST /api/recommendations`: confirma una opinión anónima validada.
+- `GET /api/recommendations?event=proyecto-1`: devuelve promedio, cantidad, frecuencias y las dos etiquetas principales de ese destino.
+- SQLite persistente en `data/recommendations.sqlite` (excluido de Git); `REVIEWS_DB` permite cambiar la ubicación. Conserve una copia de la base para respaldar la exposición. El servidor debe tener permiso de escritura y almacenamiento persistente. SQLite es experimental en esta versión de Node.
+
+Cada fila incluye identificador, destino, sesión anónima, visita, estrellas confirmadas, decisión, etiquetas y fecha ISO. La API no almacena nombres, contactos ni imágenes. La clave única por ID y por destino/visita evita duplicados; repetir exactamente la solicitud es idempotente, y modificar una visita ya confirmada se rechaza. Las estadísticas reales no incorporan los promedios ficticios iniciales. La API devuelve IDs anónimos de opiniones/visitas, sin las sesiones, para reconciliar el respaldo sin sumar dos veces una opinión.
+
+`public/reviews.js` mantiene la cola en LocalStorage (`bicentenario-opinions-v1`), un caché compartido (`bicentenario-shared-v1`) y la sesión anónima. Envía pendientes al entrar a información, cada 15 segundos mientras se permanece en esa pantalla, y al recuperar conexión. Consulta resultados al abrir cada destino. Sin servidor, la navegación continúa y las estadísticas combinan el último caché conocido con las opiniones locales aún no incluidas, sin duplicarlas. Si nunca hubo conexión, muestra exclusivamente datos locales. Las reseñas del formato local anterior se conservan como respaldo local; no se envían retroactivamente como nuevas visitas.
+
+Los celulares deben estar en la misma red y abrir `http://IP-DEL-PC:8080/`, no `localhost` de cada celular. Un alojamiento estático no comparte LocalStorage: allí se necesita desplegar esta API y SQLite persistente y configurar una ruta del mismo origen hacia `/api/recommendations`. El puente `backend/server.py` mantiene intacta la detección/recepción de afluencia; si se sirve la interfaz exclusivamente con Python, las opiniones quedan locales hasta conectar la API de recomendaciones. `CROWD_API_URL` permite que el servidor Node consulte la API de afluencia existente sin sustituir el detector. Los tres proyectos mantienen simulaciones independientes y no heredan el conteo de cámara.
+
+### Pendientes y comprobaciones
+
+Son provisionales los contenidos, fotos, mapas, rutas, horarios, accesibilidad y audios propios de los tres proyectos. Sus tiempos y afluencias son simulados. Deben reemplazarse cuando los autores entreguen sus recursos. No hay valoraciones ficticias para los nuevos proyectos.
+
+Pruebas de lógica y persistencia: `.tools/node.exe --test tests/*.test.mjs`. Incluyen los siete destinos, combinaciones de rutas, tiempos de transporte, etiquetas iniciales/frecuencias/empates, aislamiento, validación, idempotencia y reapertura de SQLite. `tools/seven-flow-qa.mjs` comprueba los catorce flujos en un navegador de pruebas por CDP en puerto 9339, QR, URLs, confirmación, seis tarjetas y anchos móviles de 320–430 px. `tools/seven-sync-qa.mjs` comprueba dispositivos aislados, respaldo y sincronización. Use una base de pruebas con `REVIEWS_DB` para no introducir opiniones de prueba en la exposición.
+
+La referencia visual se guardó antes de cambiar los estilos en `artifacts/seven-before.png` y las medidas en `artifacts/seven-before.json`; las capturas e informes posteriores se guardan en `artifacts/seven-*`. Se mantienen las variables globales de escala, fuentes, ancho, márgenes, mapas, botones, tarjetas y asistencia. Las reglas nuevas de CSS solo ajustan SVG dentro de sus espacios existentes.
+
+Archivos de esta actualización: modificados `.gitignore`, `package.json`, `public/{app,events,icons,route}.js`, `public/index.html`, `public/style.css`, `tools/dev-server.mjs`, `tools/iniciar.ps1`, `tests/frontend.test.mjs` y este README; creados `public/{review-model,reviews}.js`, `backend/recommendations.mjs`, `tests/recommendations.test.mjs`, los seis mapas `proyecto-N-{horizontal,vertical}.svg`, el placeholder y siete SVG de interfaz antes ausentes en `public/assets/icons/`; ajustadas las copias de los tres iconos de categoría. Pruebas de navegador: `tools/qa-cdp.mjs`, `tools/seven-baseline.mjs`, `tools/seven-flow-qa.mjs` y `tools/seven-sync-qa.mjs`.
+
+Resultado verificado: 9 pruebas automáticas aprobadas, 14 flujos completos con reloj de simulación acelerado, 28 combinaciones de destino/ancho sin desbordamiento, medidas originales conservadas a 430 × 963, persistencia SQLite y sincronización entre dos clientes con LocalStorage aislado. No se realizó una prueba física con dos celulares ni se validó el detector externo.
+
+
+### Ajustes de botones y tarjetas
+
+Se actualizó la copia del icono de transporte desde el SVG original revisado, conservando sus huecos transparentes. Los botones de movilidad de la descripción alinean icono y texto por su centro mediante flex. Las seis tarjetas mantienen medidas uniformes para cada ancho de pantalla; la altura se deriva de la fotografía original de 982 × 798 px, un título de una sola línea y tres filas de información agrupadas (4 px entre filas, 14 px después del título). Los títulos largos se desvanecen horizontalmente hacia la derecha; el nombre completo sigue disponible al abrir el destino y como título accesible de la tarjeta. Las fotografías originales de 982 × 798 px se ajustan completas mediante `object-fit: contain`, conservando su proporción, sin recortarlas ni estirarlas. El recuadro se ajusta a sus bordes superior, inferior e izquierdo; no quedan franjas libres por encima o debajo de las fotografías. Verificado a 320, 375 y 430 px sin desbordamiento horizontal.

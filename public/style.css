@@ -110,3 +110,33 @@ main>.hero,main>h1,main>.description,main>.chips,main>.map,main>.actions,.check,
 .card:nth-of-type(3){animation-delay:calc(2 * var(--motion-stagger))}
 @media(max-width:360px){.stars button{font-size:36px}.card{grid-template-columns:42% minmax(0,1fr)}.card .event-info{padding:10px}.chip{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){:root{--motion-distance:0px;--motion-enter:60ms;--motion-exit:60ms;--motion-stagger:0ms}.beacon,.assist.playing{animation:none}}
+
+/* Original SVGs fit the established icon slots without changing layout. */
+img.icon{object-fit:contain}
+.original-check{background:transparent}
+.original-check .icon,.confirmation .original-check .icon{width:92px;height:92px;margin:0;object-fit:contain}
+
+/* Solo los iconos de movilidad en la descripción del destino. */
+.hero~.actions button[data-action="walk"] img.icon,
+.hero~.actions button[data-action="ride"] img.icon{filter:brightness(0) invert(1)}
+
+/* Contenido centrado en los botones existentes de movilidad. */
+.hero~.actions button{display:flex;align-items:center;gap:8px;min-height:45px;padding-block:9px}
+.hero~.actions button .icon{margin:0;align-self:center}
+.hero~.actions button span{display:block;min-width:0}
+/* Tarjetas uniformes: título de una línea y datos agrupados. */
+.card{height:auto;min-height:0;max-height:none}
+.card .event-info{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;min-height:0}
+.card h2{height:1.2em;min-height:1.2em;max-height:1.2em;white-space:nowrap;overflow:hidden;flex-shrink:0;margin:0 0 14px}
+.card p{height:20px;min-height:20px;margin:0 0 4px;white-space:nowrap;overflow:hidden;flex-shrink:0;align-items:center}
+.card p:last-child{margin-bottom:0}
+.card h2.overflowing-title{mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 28px),transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 calc(100% - 28px),transparent 100%)}
+
+/* Fotografías completas: proporción original 982 × 798, sin estirar ni recortar. */
+.card .event-photo img{position:static;width:100%;height:auto;aspect-ratio:982/798;object-fit:contain;object-position:center}
+.card p .icon{margin-top:0}
+
+.card p span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* En pantallas estrechas se reserva ancho suficiente para mantener la foto completa y los datos dentro. */
+@media(max-width:360px){.card{grid-template-columns:52% minmax(0,1fr)}.card .event-info{padding:4px 10px}}

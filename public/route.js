@@ -1,3 +1,4 @@
+import {destinationIcon} from './icons.js';
 import {routeGeometry,routeNodes} from './events.js';
 // Coordenadas en píxeles de Mapa_indicaciones.jpeg. La vista previa y la ruta comparten esta geometría.
 export const route = {
@@ -37,6 +38,6 @@ export function routeMap(large=false,event={id:'festival-flores',name:'Festival 
  <image href="${asset||'/assets/maps/parque.jpeg'}" x="${wide?-549:0}" width="${wide?2180:1082}" height="1453"/>
  <path id="route" d="${trip.path}" fill="none" stroke="#3E5BA3" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 13"/>
  <g transform="translate(${trip.start})"><circle r="17" fill="#3E5BA3"/><text x="-30" y="-25" text-anchor="end" fill="#24345C" font-size="34" font-family="Creato">INICIO</text></g>
- <g transform="translate(${trip.end})"><circle r="20" fill="#F2AC57" stroke="white" stroke-width="6"/><text x="-28" y="-35" text-anchor="end" fill="#24345C" font-size="34" font-family="Creato">LLEGADA</text></g>
+ <g transform="translate(${trip.end})"><image class="destination-marker" href="${destinationIcon(event.category)}" x="-42" y="-108" width="84" height="108" preserveAspectRatio="xMidYMax meet"/><text x="-28" y="-35" text-anchor="end" fill="#24345C" font-size="34" font-family="Creato">LLEGADA</text></g>
  <g id="walker" transform="translate(${trip.start})"><circle class="beacon" r="26" fill="#F2AC57" opacity=".6"/><svg x="-31" y="-86" width="66" height="103" viewBox="350 180 150 235"><image href="/assets/icons/Icono de_tu estas aqui.svg" width="841.89" height="595.28"/></svg></g></svg>`;
 }
